@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>探照燈猜景點｜照一照，猜猜這是台灣的哪裡</title>
+<meta name="description" content="22 縣市各兩個著名景點：畫面全黑，用探照燈照一照找線索，再看全景、看縣市，最後公布答案一起看影片。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3ecdf;--card:#fffcf5;--ink:#1f2f3d;--ink2:#5d6670;--navy:#1f3b57;--red:#b4442d;--gold:#d9a43b;--line:#d9ccb4}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#d6ccb8;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:var(--paper);
+ background-image:radial-gradient(rgba(31,59,87,.07) 1.5px,transparent 1.7px);background-size:28px 28px}
+.serif{font-family:"Noto Serif TC","Songti TC",serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.view{position:absolute;inset:0;display:none}.view.on{display:block}
+.btn{height:76px;padding:0 32px;border-radius:999px;font-size:32px;font-weight:900;background:var(--card);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.pri{background:var(--navy);color:#fff}
+.btn.gold{background:var(--gold)}
+.btn.sm{height:60px;font-size:26px;padding:0 22px}
+.btn.on{background:var(--gold)}
+/* 首頁 */
+#home .ttl{position:absolute;left:70px;top:60px;width:680px}
+#home .kick{display:inline-block;background:var(--navy);color:#fff;font-size:26px;font-weight:900;padding:8px 22px;border-radius:999px;letter-spacing:4px}
+#home h1{font-size:118px;line-height:1.08;font-weight:900;margin-top:22px;letter-spacing:2px}
+#home h1 em{font-style:normal;color:var(--red)}
+#home .sub{font-size:33px;font-weight:700;color:var(--ink2);margin-top:20px;line-height:1.45}
+.how{position:absolute;left:70px;top:520px;width:680px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.how div{display:flex;align-items:center;gap:16px;background:var(--card);border:2.5px solid var(--ink);border-radius:16px;padding:14px 16px;font-size:28px;font-weight:700}
+.how b{flex:0 0 52px;height:52px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:28px}
+.how div:first-child b{background:radial-gradient(circle at 40% 40%,#fff6c9,#d9a43b 70%);color:var(--ink)}
+.hbtn{position:absolute;left:70px;top:752px;display:flex;gap:16px;align-items:center}
+#grid{position:absolute;left:800px;top:52px;width:736px;display:grid;grid-template-columns:repeat(8,1fr);gap:9px}
+.tile{height:106px;border-radius:12px;background:#11161c;border:3px solid var(--ink);position:relative;overflow:hidden;font-size:36px;font-weight:900;color:#f3ecdf;font-family:"Noto Serif TC",serif}
+.tile:before{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,190,.28),transparent 70%)}
+.tile span{position:relative}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile small{position:absolute;left:0;right:0;bottom:0;background:rgba(17,22,28,.8);color:#fff;font-size:16px;font-family:"Noto Sans TC",sans-serif;font-weight:700;padding:3px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile i{position:absolute;left:0;top:0;background:var(--gold);color:var(--ink);font-style:normal;font-size:16px;font-family:"Noto Sans TC",sans-serif;padding:0 7px;border-radius:0 0 8px 0}
+#home .foot{position:absolute;left:800px;width:736px;top:752px;font-size:20px;color:var(--ink2);line-height:1.55;font-weight:500}
+#home .foot a{color:var(--red);font-weight:700;cursor:pointer;text-decoration:underline}
+/* 題目 */
+#bar{position:absolute;left:44px;right:44px;top:26px;height:70px;display:flex;align-items:center;gap:20px}
+#no{font-size:44px;font-weight:900}#no span{color:var(--red)}
+#chips{margin-left:auto;display:flex;gap:10px}
+.chip{height:50px;padding:0 20px;border:2.5px solid var(--ink);border-radius:999px;font-size:24px;font-weight:700;display:flex;align-items:center;background:var(--card);opacity:.4}
+.chip.on{opacity:1}.chip.now{background:var(--ink);color:var(--paper);opacity:1}
+#frame{position:absolute;left:44px;top:112px;width:1140px;height:640px;background:#05070a;border-radius:18px;overflow:hidden;border:4px solid var(--ink);touch-action:none}
+#frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+#frame.full{cursor:zoom-in}
+#dark{position:absolute;inset:0;width:100%;height:100%;transition:opacity 1.4s;cursor:none}
+#frame.full #dark{opacity:0;pointer-events:none}
+#lamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:rgba(255,246,214,.85);font-size:38px;font-weight:700;pointer-events:none;transition:opacity .4s;line-height:1.5}
+#lamp b{display:block;width:120px;height:120px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,190,.55),rgba(255,240,190,.08) 60%,transparent 72%);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+#side{position:absolute;left:1206px;top:112px;width:350px;height:640px;display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:18px 20px}
+.panel h3{font-size:24px;font-weight:900;color:var(--red);letter-spacing:3px;margin-bottom:10px}
+.panel p{font-size:28px;font-weight:700;line-height:1.45}
+#sizes{display:flex;gap:10px;margin-top:12px}#sizes .btn{flex:1;padding:0}
+#bAuto{width:100%;margin-top:12px}
+#mapbox{flex:1;min-height:0;position:relative}
+#mapbox svg{width:100%;height:100%;position:absolute;inset:0}
+#mapbox path{fill:#d8ccb4;stroke:#1f3b57;stroke-width:.7}
+#mapbox path.hit{fill:var(--red);stroke:#7a2414;stroke-width:1.2}
+#mapbox .ring{fill:none;stroke:var(--red);stroke-width:3;animation:ring 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ring{from{opacity:1;transform:scale(.4)}to{opacity:0;transform:scale(1.6)}}
+#mapbox .ins{fill:none;stroke:#1f3b57;stroke-dasharray:4 3;stroke-width:1}
+#mapbox text{font-size:13px;font-weight:700;fill:#5d6670}
+#cty{font-size:84px;font-weight:900;font-family:"Noto Serif TC",serif;color:var(--red);line-height:1.1;text-align:center}
+#q3{display:none;height:100%}#q3.on{display:flex;flex-direction:column}
+#q1{display:flex;flex-direction:column;gap:14px;height:100%}#q1.off{display:none}
+#q1 .panel:last-child{flex:1;display:flex;flex-direction:column;justify-content:center}
+#foot{position:absolute;left:44px;right:44px;top:776px;height:96px;display:flex;align-items:center;gap:18px}
+#tip{flex:1;font-size:32px;font-weight:700;color:var(--ink2);text-align:center}
+#frame,#side{transition:width .5s,left .5s}
+#play.s3 #frame{width:900px}#play.s3 #side{left:966px;width:590px}
+#play.s3 #cty{font-size:96px}
+/* 答案 */
+#ans{position:absolute;left:0;right:0;top:104px;bottom:0;display:none}
+#play.rev #ans{display:block}#play.rev #frame,#play.rev #side,#play.rev #foot{display:none}
+#tv{position:absolute;left:44px;top:10px;width:1010px;height:568px;background:#111;border:4px solid var(--ink);border-radius:14px;overflow:hidden}
+#vid,#vid iframe{width:100%;height:100%;display:block}
+#msg{position:absolute;left:0;right:0;bottom:0;background:rgba(180,68,45,.95);color:#fff;font-size:26px;font-weight:700;padding:10px;text-align:center;display:none}
+#vsrc{position:absolute;left:44px;top:590px;width:1010px;font-size:21px;color:var(--ink2);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#aside{position:absolute;left:1084px;top:6px;width:472px;height:660px;display:flex;flex-direction:column;gap:12px}
+#seal{align-self:flex-start;border:4px solid var(--red);color:var(--red);font-size:30px;font-weight:900;letter-spacing:3px;padding:4px 18px;border-radius:10px;transform:rotate(-3deg);background:rgba(255,252,245,.8)}
+#name{height:150px;flex:0 0 150px;display:flex;align-items:center;white-space:nowrap;font-size:96px;font-weight:900;line-height:1.08;font-family:"Noto Serif TC",serif;overflow:hidden}
+.box{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:12px 18px;display:flex;flex-direction:column;cursor:zoom-in;min-height:0}
+.box small{font-size:22px;font-weight:900;color:var(--red);letter-spacing:3px}
+.box div{flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;font-size:32px;font-weight:700;line-height:1.4}
+#fact{flex:1.5}#talk{flex:1}
+#abtn{position:absolute;left:44px;right:44px;top:680px;display:flex;gap:14px;align-items:center}
+#abtn .sp{flex:1}#stv{font-size:22px;font-weight:700;color:var(--ink2);min-width:92px;text-align:center}#abtn .btn{padding:0 20px}
+#stage.big #tv{left:0;top:-104px;width:1600px;height:900px;border:0;border-radius:0;z-index:50}
+#small{position:absolute;right:30px;top:24px;z-index:60;display:none}#stage.big #small{display:block}
+/* 放大 */
+#zoom{position:absolute;inset:0;background:rgba(10,14,20,.92);display:none;z-index:80;cursor:zoom-out;place-items:center}
+#zoom.on{display:grid}
+#zi{max-height:820px;max-width:1540px;object-fit:contain;border:8px solid #fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#zt{width:1400px;height:640px;background:var(--card);border:5px solid var(--ink);border-radius:24px;padding:50px 70px;display:flex;align-items:center;font-size:96px;line-height:1.35;font-weight:700;overflow:hidden}
+#zoom .x{position:absolute;right:40px;top:26px;color:#fff;font-size:28px;font-weight:700}
+/* 出處 */
+#cred{padding:56px 70px;overflow:auto}
+#cred h2{font-size:54px;font-weight:900;margin-bottom:10px}
+#cred p{font-size:24px;line-height:1.6;color:var(--ink2);margin-bottom:14px}
+#cl{columns:2;column-gap:40px;font-size:16px;line-height:1.5}
+#cl div{break-inside:avoid;margin-bottom:6px}#cl a{color:var(--ink)}
+#cred .btn{position:absolute;right:60px;top:46px}
+</style></head><body>
+<div id="stage">
+ <section id="home" class="view on">
+  <div class="ttl"><span class="kick">22 縣市・44 個景點</span>
+   <h1 class="serif">探照燈<br><em>猜景點</em></h1>
+   <div class="sub">畫面一片黑，拿探照燈照一照，<br>猜猜這是台灣的哪裡？</div></div>
+  <div class="how"><div><b>1</b>探照燈找線索</div><div><b>2</b>打開燈看全景</div><div><b>3</b>告訴你是哪個縣市</div><div><b>4</b>公布答案看影片</div></div>
+  <div class="hbtn"><button class="btn pri" id="bGo">▶ 開始</button><button class="btn sm" id="bRnd">隨機一題</button><button class="btn sm" id="bReset">重新計算</button></div>
+  <div id="grid"></div>
+  <div class="foot">點任何一格可以直接跳到那一題（每個縣市兩題，依西部北到南、東部、離島排列）。操作：空白鍵或 → 下一步、← 上一步、+ − 調整光圈、A 自動照、點照片或文字可放大。<br>影片為 YouTube 嵌入播放，照片取自維基共享資源。<a id="bCred">照片與影片出處</a></div>
+ </section>
+ <section id="play" class="view">
+  <div id="bar"><button class="btn sm" id="bHome">◀ 目錄</button><div id="no"></div>
+   <div id="chips"><div class="chip">探照燈</div><div class="chip">全景</div><div class="chip">縣市</div><div class="chip">答案</div></div></div>
+  <div id="frame"><img id="ph" alt="景點照片"><canvas id="dark"></canvas><div id="lamp"><b></b>把滑鼠移進畫面<br>照照看</div></div>
+  <div id="side">
+   <div id="q1">
+    <div class="panel"><h3>光圈大小</h3><div id="sizes"><button class="btn sm" data-r="70">小</button><button class="btn sm" data-r="115">中</button><button class="btn sm" data-r="170">大</button></div>
+     <button class="btn sm" id="bAuto">自動照一照</button></div>
+    <div class="panel"><h3 id="q1h">這是哪裡？</h3><p id="q1p"></p></div>
+   </div>
+   <div id="q3" class="panel"><h3>在哪個縣市？</h3><div id="mapbox"></div><div id="cty"></div></div>
+  </div>
+  <div id="foot"><button class="btn sm" id="bPrev">◀ 上一步</button><div id="tip"></div><button class="btn pri" id="bNext"></button></div>
+  <div id="ans">
+   <div id="tv"><div id="vid"></div><div id="msg"></div></div><div id="vsrc"></div>
+   <div id="aside"><div id="seal"></div><div id="name"></div>
+    <div class="box" id="fact"><small>它的特色</small><div></div></div>
+    <div class="box" id="talk"><small>聊一聊</small><div></div></div></div>
+   <div id="abtn"><button class="btn sm" id="bBack">◀ 回照片</button><button class="btn gold" id="bRe">↻ 再看一次</button><button class="btn" id="bBig">⤢ 影片放大</button><span class="sp"></span><button class="btn sm" id="bEar">◀ 早 5 秒</button><span id="stv"></span><button class="btn sm" id="bLate">晚 5 秒 ▶</button><button class="btn pri" id="bNx">下一題 ▶</button></div>
+   <button class="btn sm" id="small">✕ 縮小影片</button>
+  </div>
+ </section>
+ <section id="cred" class="view"><button class="btn sm" id="bCb">◀ 回首頁</button><h2 class="serif">照片與影片出處</h2>
+  <p>照片取自維基共享資源（Wikimedia Commons），依各自的授權條款使用，以下列出作者、授權與原始頁面。影片皆為 YouTube 嵌入播放，著作權屬原權利人。縣市地圖依據內政部國土測繪中心開放資料（經 taiwan-atlas 整理）。</p><div id="cl"></div></section>
+ <div id="zoom"><span class="x">點一下關閉</span><img id="zi" alt=""><div id="zt"></div></div>
+</div>
+<script>
+const DATA=__DATA__;const S=DATA.items,MAP=DATA.map,K="spotlight.";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$("#stage");let SC=1;
+function fit(){SC=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${SC}) translate(-50%,-50%)`;sizeCanvas()}
+let done=new Set(JSON.parse(localStorage.getItem(K+"done")||"[]")),cur=+(localStorage.getItem(K+"cur")||0),step=1;
+function save(){localStorage.setItem(K+"done",JSON.stringify([...done]));localStorage.setItem(K+"cur",cur)}
+function show(v){$$(".view").forEach(x=>x.classList.toggle("on",x.id===v))}
+function fitText(el,max,min){let f=max;el.style.fontSize=f+"px";while(f>min&&(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)){f-=2;el.style.fontSize=f+"px"}}
+function home(){kill();stopAuto();stage.classList.remove("big");show("home");const g=$("#grid");g.innerHTML="";
+ S.forEach((a,i)=>{const b=document.createElement("button"),d=done.has(i);b.className="tile";b.innerHTML=d?`<img src="img/${a.img}" alt=""><i>${i+1}</i><small>${a.name}</small>`:`<span>${i+1}</span>`;b.title=d?a.name:"第 "+(i+1)+" 題";b.onclick=()=>open(i);g.appendChild(b)});
+ $("#bGo").textContent=done.size&&done.size<S.length?"▶ 接著猜第 "+(nextUndone()+1)+" 題":"▶ 開始"}
+function nextUndone(){for(let i=0;i<S.length;i++)if(!done.has(i))return i;return 0}
+$("#bGo").onclick=()=>open(nextUndone());
+$("#bRnd").onclick=()=>{const L=S.map((_,i)=>i).filter(i=>!done.has(i));const P=L.length?L:S.map((_,i)=>i);open(P[Math.floor(Math.random()*P.length)])};
+$("#bReset").onclick=()=>{done.clear();cur=0;save();home()};
+$("#bHome").onclick=home;$("#bCb").onclick=home;
+$("#bCred").onclick=()=>{show("cred");$("#cl").innerHTML=S.map((a,i)=>`<div>第 ${i+1} 題 ${a.name}｜照片：<a href="${a.cu}" target="_blank" rel="noopener">${a.ca}</a>（${a.cl}）｜影片：<a href="https://www.youtube.com/watch?v=${a.yt}" target="_blank" rel="noopener">${a.vc}</a></div>`).join("")};
+/* 探照燈 */
+const cv=$("#dark"),cx=cv.getContext("2d");let R=+(localStorage.getItem(K+"r")||115),lx=-999,ly=-999,seen=0,auto=0,at=0,raf=0;
+function sizeCanvas(){const f=$("#frame"),dpr=devicePixelRatio||1;cv.width=Math.round(1140*SC*dpr);cv.height=Math.round(640*SC*dpr);draw()}
+function draw(){const w=cv.width,h=cv.height,k=w/1140;cx.globalCompositeOperation="source-over";cx.clearRect(0,0,w,h);cx.fillStyle="#020304";cx.fillRect(0,0,w,h);
+ if(lx<-500)return;cx.globalCompositeOperation="destination-out";const g=cx.createRadialGradient(lx*k,ly*k,R*k*.55,lx*k,ly*k,R*k);g.addColorStop(0,"rgba(0,0,0,1)");g.addColorStop(1,"rgba(0,0,0,0)");
+ cx.fillStyle=g;cx.beginPath();cx.arc(lx*k,ly*k,R*k,0,Math.PI*2);cx.fill();
+ cx.globalCompositeOperation="source-over";cx.strokeStyle="rgba(255,236,170,.35)";cx.lineWidth=2*k;cx.beginPath();cx.arc(lx*k,ly*k,R*k*.98,0,Math.PI*2);cx.stroke()}
+function setLight(x,y){lx=x;ly=y;if(!seen){seen=1;$("#lamp").style.opacity=0}draw()}
+function pt(e){const r=$("#frame").getBoundingClientRect();return[(e.clientX-r.left)/SC,(e.clientY-r.top)/SC]}
+$("#frame").addEventListener("pointermove",e=>{if(step!==1)return;if(auto)stopAuto();const[x,y]=pt(e);setLight(x,y)});
+$("#frame").addEventListener("pointerdown",e=>{if(step!==1)return;if(auto)stopAuto();const[x,y]=pt(e);setLight(x,y)});
+function setR(r){R=Math.max(50,Math.min(240,r));localStorage.setItem(K+"r",R);$$("#sizes .btn").forEach(b=>b.classList.toggle("on",+b.dataset.r===R));draw()}
+$$("#sizes .btn").forEach(b=>b.onclick=()=>setR(+b.dataset.r));
+function startAuto(){auto=1;$("#bAuto").classList.add("on");$("#bAuto").textContent="停止自動照";const t0=performance.now();
+ const run=t=>{if(!auto)return;const s=(t-t0)/1000;setLight(570+430*Math.sin(s*.37),320+220*Math.sin(s*.53+1));raf=requestAnimationFrame(run)};raf=requestAnimationFrame(run)}
+function stopAuto(){auto=0;cancelAnimationFrame(raf);$("#bAuto").classList.remove("on");$("#bAuto").textContent="自動照一照"}
+$("#bAuto").onclick=()=>auto?stopAuto():startAuto();
+/* 地圖 */
+function mapSVG(c){const hit=MAP.p[c],b=MAP.b[c];
+ return `<svg viewBox="0 0 400 520" aria-label="台灣縣市地圖">${Object.keys(MAP.p).map(k=>`<path d="${MAP.p[k]}"${k===c?' class="hit"':''}/>`).join("")}
+ <rect class="ins" x="6" y="38" width="114" height="90"/><text x="10" y="32">連江縣</text><rect class="ins" x="6" y="296" width="114" height="68"/><text x="10" y="290">金門縣</text>
+ <path d="${hit}" class="hit"/><circle class="ring" cx="${b[0]}" cy="${b[1]}" r="${Math.max(18,b[2])}"/></svg>`}
+/* 題目流程 */
+function open(i){cur=i;step=1;save();kill();stopAuto();show("play");lx=ly=-999;seen=0;$("#lamp").style.opacity=1;$("#ph").src="img/"+S[i].img;render();sizeCanvas();prep(S[cur])}
+function render(){const a=S[cur];$("#play").classList.toggle("rev",step===4);$("#play").classList.toggle("s3",step===3);stage.classList.remove("big");
+ $("#no").innerHTML=`第 <span>${cur+1}</span> 題 <small style="font-size:28px;color:var(--ink2)">／共 ${S.length} 題　這是哪裡？</small>`;
+ $$(".chip").forEach((c,i)=>{c.classList.toggle("on",i+1<step);c.classList.toggle("now",i+1===step)});
+ $("#frame").classList.toggle("full",step>=2);if(step>=2)$("#lamp").style.opacity=0;else if(!seen)$("#lamp").style.opacity=1;if(step>=2)stopAuto();
+ $("#q1").classList.toggle("off",step===3);$("#q3").classList.toggle("on",step===3);
+ $("#sizes").parentElement.style.display=step===1?"":"none";
+ $("#q1h").textContent=step===1?"怎麼玩":"這是哪裡？";
+ $("#q1p").textContent=step===1?"移動滑鼠或用手指滑，光照到哪裡就看到哪裡。看到什麼線索？":"整張照片都看得到了。有沒有看過這個地方？點照片可以放大。";
+ if(step===3){$("#mapbox").innerHTML=mapSVG(a.cty);$("#cty").textContent=a.cty}
+ $("#tip").textContent=["","照照看，看到了什麼？","想到是哪裡了嗎？","這個縣市有哪些有名的地方？",""][step];
+ $("#bPrev").style.visibility=step>1?"visible":"hidden";
+ $("#bNext").textContent=["","打開燈看全景 ▶","告訴我縣市 ▶","公布答案 ▶"][step]||"";
+ if(step===4){$("#name").textContent=a.name;fitText($("#name"),100,44);$("#seal").textContent=a.cty;
+  $("#fact div").textContent=a.fact;fitText($("#fact div"),34,20);$("#talk div").textContent=a.talk;fitText($("#talk div"),34,20);
+  $("#vsrc").textContent="影片："+a.vc+"｜"+a.vt;$("#bNx").textContent=cur===S.length-1?"回目錄 ▶":"下一題 ▶";$("#msg").style.display="none";stv()}}
+function go(d){if(!$("#play").classList.contains("on"))return;
+ if(d>0){if(step<3){step++;render()}else if(step===3){step=4;done.add(cur);save();render();playClip()}else next()}
+ else{if(step===4){try{yp&&yp.pauseVideo()}catch(e){}clearInterval(tm);step=3;render()}else if(step>1){step--;render()}}}
+function next(){if(cur===S.length-1)home();else open(cur+1)}
+$("#bNext").onclick=()=>go(1);$("#bPrev").onclick=$("#bBack").onclick=()=>go(-1);$("#bNx").onclick=next;
+$("#frame").addEventListener("click",()=>{if(step>=2)zoomImg()});
+/* 影片 */
+let off=JSON.parse(localStorage.getItem(K+'off')||'{}');const ST=i=>Math.max(0,S[i].st+(off[S[i].yt]||0));
+function stv(){const m=ST(cur);$('#stv').textContent='起播 '+Math.floor(m/60)+':'+String(m%60).padStart(2,'0')}
+function shift(d){if(step!==4)return;const a=S[cur];off[a.yt]=(off[a.yt]||0)+d;if(ST(cur)===0)off[a.yt]=-a.st;localStorage.setItem(K+'off',JSON.stringify(off));stv();playClip()}
+let ytReady=null,yp=null,ypId="",ypOK=0,pend=null,tm=0,sk=0,wd=0;
+function api(){return ytReady||(ytReady=new Promise((res,rej)=>{window.onYouTubeIframeAPIReady=()=>res();const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";t.onerror=()=>{ytReady=null;rej()};document.head.appendChild(t)}))}
+setTimeout(()=>api().catch(()=>{}),300);
+function kill(){clearInterval(tm);clearTimeout(wd);pend=null;if(yp){try{yp.destroy()}catch(e){}}yp=null;ypOK=0;ypId="";$("#vid").innerHTML=""}
+function note(t){$("#msg").style.display="block";$("#msg").textContent=t}
+function prep(a){if(yp&&ypId===a.yt)return;kill();ypId=a.yt;api().then(()=>{if(ypId!==a.yt||yp)return;$("#vid").innerHTML="<div></div>";
+ yp=new YT.Player($("#vid").firstChild,{videoId:a.yt,width:"100%",height:"100%",playerVars:{start:ST(cur),controls:1,rel:0,playsinline:1},events:{
+  onReady:()=>{ypOK=1;if(pend){const g=pend;pend=null;g()}},
+  onError:()=>note("這支影片放不出來，請按「下一題」")}})}).catch(()=>{ypId="";note("連不上 YouTube，請檢查網路")})}
+function playClip(){const a=S[cur];
+ const run=()=>{try{yp.unMute();yp.setVolume(100)}catch(e){}sk=Date.now();const t0=ST(cur);yp.seekTo(t0,true);yp.playVideo();clearInterval(tm);clearTimeout(wd);
+  wd=setTimeout(()=>{if(!yp||!yp.getPlayerState||step!==4)return;const ps=yp.getPlayerState();if(ps!==1&&ps!==3)note("▶ 沒有自動播放？請點一下影片中間的播放鈕")},3000);
+  tm=setInterval(()=>{if(!yp||!yp.getCurrentTime||Date.now()-sk<2000)return;if(yp.getCurrentTime()>=t0+a.len){yp.pauseVideo();clearInterval(tm)}},250)};
+ if(yp&&ypOK)run();else{pend=run;prep(a)}}
+$("#bRe").onclick=()=>{if(step===4){$("#msg").style.display="none";playClip()}};
+$("#bEar").onclick=()=>shift(-5);$("#bLate").onclick=()=>shift(5);$("#bBig").onclick=()=>stage.classList.add("big");$("#small").onclick=()=>stage.classList.remove("big");
+/* 放大 */
+function zoomImg(){$("#zi").src="img/"+S[cur].img;$("#zi").style.display="block";$("#zt").style.display="none";$("#zoom").classList.add("on")}
+function zoomTxt(t){$("#zi").style.display="none";const z=$("#zt");z.style.display="flex";z.textContent=t;$("#zoom").classList.add("on");fitText(z,110,40)}
+function zoomOff(){$("#zoom").classList.remove("on")}
+$("#zoom").onclick=zoomOff;$("#fact").onclick=()=>zoomTxt(S[cur].fact);$("#talk").onclick=()=>zoomTxt(S[cur].talk);$("#cty").onclick=()=>zoomTxt(S[cur].cty);
+addEventListener("keydown",e=>{if($("#zoom").classList.contains("on")){zoomOff();e.preventDefault();return}
+ if(!$("#play").classList.contains("on")){if($("#home").classList.contains("on")&&(e.key===" "||e.key==="Enter")){e.preventDefault();open(nextUndone())}return}
+ if(e.key===" "||e.key==="ArrowRight"||e.key==="Enter"){e.preventDefault();go(1)}
+ else if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}
+ else if(e.key==="Escape"){if(stage.classList.contains("big"))stage.classList.remove("big");else home()}
+ else if(step===1&&(e.key==="+"||e.key==="="))setR(R+25)
+ else if(step===1&&(e.key==="-"||e.key==="_"))setR(R-25)
+ else if(step===1&&(e.key==="a"||e.key==="A"))auto?stopAuto():startAuto()
+ else if(step===4&&(e.key==="r"||e.key==="R"))playClip()
+ else if(step===4&&e.key==="[")shift(-5)
+ else if(step===4&&e.key==="]")shift(5)});
+addEventListener("resize",fit);fit();setR(R);home();
+</script></body></html>
