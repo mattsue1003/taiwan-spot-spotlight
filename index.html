@@ -109,60 +109,73 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #cl div{break-inside:avoid;margin-bottom:6px}#cl a{color:var(--ink)}
 #cred .btn{position:absolute;right:60px;top:46px}
 
-/* ===== 淺藍泡泡風 ===== */
-html,body{background:linear-gradient(135deg,#eaf6fc,#bfe3f4)}
-:root{--paper:#e9f6fc;--card:rgba(255,255,255,.74);--ink:#0f3a5c;--ink2:#4c6c86;--navy:#1673b5;--red:#126aab;--gold:#9fd8f2;--line:#bfe0f1}
-#stage{background:radial-gradient(ellipse 60% 70% at 4% 8%,#fff 0%,rgba(255,255,255,.85) 30%,rgba(255,255,255,0) 70%),linear-gradient(118deg,#f4fbfe 0%,#d7eff9 38%,#a9dbf1 72%,#6fbfe5 100%);background-size:auto}
+/* ===== 扁平杯墊插畫風 ===== */
+html,body{background:#c9e1e3}
+:root{--paper:#d3e8ea;--card:#fffdf6;--ink:#163a5a;--ink2:#4a6274;--navy:#163a5a;--red:#d4502a;--gold:#f4cf22;--sky:#47a8d4;--line:#163a5a}
+#stage{background:#d3e8ea;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .25 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .serif,#home h1,#name,#cty,#cred h2{font-family:"Noto Sans TC","PingFang TC",sans-serif!important;font-weight:900}
 .view{z-index:1}
 #deco{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-#deco i{position:absolute;border-radius:50%}
-#deco .c1{width:600px;height:600px;left:1020px;top:-150px;background:radial-gradient(circle at 35% 30%,rgba(120,200,235,.75),rgba(40,140,200,.55));opacity:.55}
-#deco .c2{width:420px;height:420px;left:1000px;top:520px;background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.75),rgba(200,235,250,.35));border:2px solid rgba(255,255,255,.7)}
-#deco .c3{width:640px;height:640px;left:1380px;top:180px;background:rgba(255,255,255,.38);border:2px solid rgba(255,255,255,.6)}
-#deco .c4{width:760px;height:760px;left:560px;top:120px;background:radial-gradient(circle,rgba(160,220,245,.35),rgba(160,220,245,0) 70%)}
-#deco .c5{width:240px;height:240px;left:1520px;top:760px;background:#2b8fcb;opacity:.7}
-#deco b{position:absolute;background-image:radial-gradient(#2a86c4 2.4px,transparent 2.8px);background-size:15px 15px;-webkit-mask-image:radial-gradient(ellipse at 50% 100%,#000 25%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 100%,#000 25%,transparent 70%);opacity:.75}
-#deco .d1{width:560px;height:230px;left:250px;top:690px}
-#deco .d2{width:330px;height:330px;left:1350px;top:120px;background-image:radial-gradient(#2a86c4 2px,transparent 2.4px);background-size:11px 11px;-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 68%);mask-image:radial-gradient(circle,#000 20%,transparent 68%);opacity:.6}
-#deco .d3{width:240px;height:200px;left:430px;top:90px;background-image:radial-gradient(#5aa9d6 2px,transparent 2.6px);background-size:20px 20px;-webkit-mask-image:radial-gradient(circle,#000 10%,transparent 65%);mask-image:radial-gradient(circle,#000 10%,transparent 65%);opacity:.7}
-.btn{border:2px solid rgba(255,255,255,.95);background:rgba(255,255,255,.78);color:var(--ink);box-shadow:0 8px 22px rgba(22,115,181,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.btn:active{transform:translateY(2px);box-shadow:0 3px 10px rgba(22,115,181,.25)}
-.btn.pri{background:linear-gradient(135deg,#3aa3dd,#1468ab);color:#fff;border-color:rgba(255,255,255,.6)}
-.btn.gold,.btn.on{background:linear-gradient(135deg,#d9f1fb,#9fd8f2);color:var(--ink)}
-#home .kick{background:linear-gradient(135deg,#3aa3dd,#1468ab);box-shadow:0 6px 16px rgba(22,115,181,.3)}
-#home h1{color:#0f3a5c}#home h1 em{color:#1a86c8}
-.how div,.panel,.box,.chip{background:var(--card);border:2px solid rgba(255,255,255,.95);box-shadow:0 10px 28px rgba(22,115,181,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.panel,.box{border-radius:26px}.how div{border-radius:22px}
-.how b{background:linear-gradient(135deg,#3aa3dd,#1468ab);color:#fff}
-.how div:first-child b{background:radial-gradient(circle at 40% 40%,#fff,#9fd8f2 75%);color:var(--ink)}
-.tile{background:radial-gradient(circle at 50% 45%,#1d4f78,#0b2236 75%);border:2px solid rgba(255,255,255,.9);border-radius:20px;color:#e9f6fc;font-family:"Noto Sans TC",sans-serif;box-shadow:0 8px 20px rgba(15,58,92,.25)}
-.tile i{background:#9fd8f2}
-.chip{opacity:.55}.chip.on{opacity:1}.chip.now{background:linear-gradient(135deg,#3aa3dd,#1468ab);color:#fff;border-color:rgba(255,255,255,.6);opacity:1}
-#frame,#tv{border:3px solid rgba(255,255,255,.95);border-radius:26px;box-shadow:0 16px 40px rgba(15,58,92,.28)}
-#mapbox path{fill:#d4ecf8;stroke:#3b82b5}
-#mapbox path.hit{fill:#1673b5;stroke:#0b4c80}
-#mapbox .ring{stroke:#1673b5}
-#mapbox .ins{stroke:#3b82b5}
-#seal{border:3px solid #1673b5;color:#fff;background:linear-gradient(135deg,#3aa3dd,#1468ab);border-radius:999px;transform:none;letter-spacing:4px}
-#name{color:#0f3a5c}
-.box small,.panel h3{color:#1673b5}
-#msg{background:rgba(18,106,171,.95)}
-#home .foot,#vsrc,#tip{color:#3f6380}
-#home .foot a{color:#126aab}
-#zt{background:rgba(255,255,255,.96);border:3px solid #9fd8f2;border-radius:32px}
-#cl a{color:#0f3a5c}
-.panel p{font-size:34px;line-height:1.5}
+#deco i{position:absolute;border-radius:50%;box-shadow:8px 12px 0 rgba(22,58,90,.12)}
+#deco .k1{width:430px;height:430px;left:-170px;top:-190px;background:var(--gold)}
+#deco .k2{width:300px;height:300px;left:1440px;top:-120px;background:var(--sky)}
+#deco .k3{width:300px;height:300px;left:-190px;top:760px;background:var(--sky)}
+#deco .k4{width:260px;height:260px;left:1500px;top:790px;background:var(--red)}
+.btn{border:0;background:#fffdf6;color:var(--ink);box-shadow:0 5px 0 rgba(22,58,90,.25)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(22,58,90,.25)}
+.btn.pri{background:var(--navy);color:#fff;box-shadow:0 5px 0 #0a2238}
+.btn.gold,.btn.on{background:var(--gold);color:var(--ink)}
+#home .kick{background:var(--red);color:#fff;letter-spacing:4px}
+#home h1{color:var(--ink);font-size:124px}#home h1 em{color:var(--red)}
+#home .sub{color:var(--ink2)}
+.how div,.panel,.box{background:#fffdf6;border:0;border-radius:28px;box-shadow:6px 8px 0 rgba(22,58,90,.12)}
+.how b{background:var(--sky);color:#fff}
+.how div:nth-child(1) b{background:var(--gold);color:var(--ink)}
+.how div:nth-child(3) b{background:var(--red)}
+.how div:nth-child(4) b{background:var(--navy)}
+#grid{top:56px;gap:16px 10px}
+.tile{height:88px;width:88px;justify-self:center;border-radius:50%;border:0;font-family:"Noto Sans TC",sans-serif;font-size:34px;box-shadow:4px 6px 0 rgba(22,58,90,.15);color:var(--ink)}
+.tile:before{display:none}
+#grid .tile:nth-child(4n+1){background:var(--gold)}
+#grid .tile:nth-child(4n+2){background:var(--sky);color:#fff}
+#grid .tile:nth-child(4n+3){background:var(--red);color:#fff}
+#grid .tile:nth-child(4n){background:var(--navy);color:#fff}
+#grid .tile:has(img){background:#fffdf6}
+.tile img{border-radius:50%}
+.tile i{left:50%;top:auto;bottom:-2px;transform:translateX(-50%);border-radius:999px;background:#fffdf6;color:var(--ink);padding:0 8px;font-size:15px;font-weight:900}
+.tile small{display:none}
+#home .foot{top:744px;color:var(--ink2)}
+#home .foot a{color:var(--red)}
+.chip{background:#fffdf6;border:0;opacity:.6;box-shadow:0 3px 0 rgba(22,58,90,.15)}.chip.on{opacity:1}
+.chip.now{background:var(--red);color:#fff;opacity:1}
+#no span{color:var(--red)}
+#frame,#tv{border:0;border-radius:30px;box-shadow:8px 10px 0 rgba(22,58,90,.18)}
+#q3{background:var(--gold)}
+#q3 h3{color:var(--ink)}
+#mapbox path{fill:#fffdf6;stroke:#163a5a;stroke-width:.8}
+#mapbox path.hit{fill:var(--red);stroke:#163a5a}
+#mapbox .ring{stroke:var(--red)}
+#mapbox .ins{stroke:#163a5a}
+#mapbox text{fill:#163a5a}
+#cty{color:var(--ink)}
+#seal{border:0;background:var(--sky);color:#fff;border-radius:999px;transform:none;letter-spacing:4px;padding:6px 24px}
+#name{color:var(--ink)}
+.box small,.panel h3{color:var(--red)}
+#talk{background:var(--sky);color:#fff}#talk small{color:#fff}
+#msg{background:var(--red)}
+#vsrc,#tip{color:var(--ink2)}
+#zt{border:0;border-radius:40px}
+#cred{background:#d3e8ea}
 </style></head><body>
-<div id="stage"><div id="deco"><i class="c4"></i><i class="c1"></i><i class="c3"></i><i class="c2"></i><i class="c5"></i><b class="d1"></b><b class="d2"></b><b class="d3"></b></div>
+<div id="stage"><div id="deco"><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i></div>
  <section id="home" class="view on">
   <div class="ttl"><span class="kick">22 縣市・44 個景點</span>
    <h1 class="serif">探照燈<br><em>猜景點</em></h1>
    <div class="sub">畫面一片黑，拿探照燈照一照，<br>猜猜這是台灣的哪裡？</div></div>
   <div class="how"><div><b>1</b>探照燈找線索</div><div><b>2</b>打開燈看全景</div><div><b>3</b>告訴你是哪個縣市</div><div><b>4</b>公布答案看影片</div></div>
-  <div class="hbtn"><button class="btn pri" id="bGo">▶ 開始</button><button class="btn sm" id="bRnd">隨機一題</button><button class="btn sm" id="bReset">重新計算</button></div>
+  <div class="hbtn"><button class="btn pri" id="bGo">▶ 開始</button><button class="btn sm" id="bRnd">隨機一題</button><button class="btn sm" id="bReset">重新洗牌</button></div>
   <div id="grid"></div>
-  <div class="foot">點任何一格可以直接跳到那一題（每個縣市兩題，依西部北到南、東部、離島排列）。操作：空白鍵或 → 下一步、← 上一步、+ − 調整光圈、A 自動照、點照片或文字可放大。<br>影片為 YouTube 嵌入播放，照片取自維基共享資源。<a id="bCred">照片與影片出處</a></div>
+  <div class="foot">題目順序每一輪隨機，按「重新洗牌」換一輪新順序；點任何一格可以直接跳到那一題。操作：空白鍵或 → 下一步、← 上一步、+ − 調整光圈、A 自動照、點照片或文字可放大。<br>影片為 YouTube 嵌入播放，照片取自維基共享資源。<a id="bCred">照片與影片出處</a></div>
  </section>
  <section id="play" class="view">
   <div id="bar"><button class="btn sm" id="bHome">◀ 目錄</button><div id="no"></div>
@@ -196,18 +209,22 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const stage=$("#stage");let SC=1;
 function fit(){SC=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${SC}) translate(-50%,-50%)`;sizeCanvas()}
 let done=new Set(JSON.parse(localStorage.getItem(K+"done")||"[]")),cur=+(localStorage.getItem(K+"cur")||0),step=1;
+function shuf(){const a=S.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}for(let i=1;i<a.length;i++)if(S[a[i]].cty===S[a[i-1]].cty&&i+1<a.length)[a[i],a[i+1]]=[a[i+1],a[i]];return a}
+let ORD=JSON.parse(localStorage.getItem(K+"ord")||"null");if(!ORD||ORD.length!==S.length){ORD=shuf();localStorage.setItem(K+"ord",JSON.stringify(ORD))}
+const pos=i=>ORD.indexOf(i);
 function save(){localStorage.setItem(K+"done",JSON.stringify([...done]));localStorage.setItem(K+"cur",cur)}
 function show(v){$$(".view").forEach(x=>x.classList.toggle("on",x.id===v))}
 function fitText(el,max,min){let f=max;el.style.fontSize=f+"px";while(f>min&&(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)){f-=2;el.style.fontSize=f+"px"}}
 function home(){kill();stopAuto();stage.classList.remove("big");show("home");const g=$("#grid");g.innerHTML="";
- S.forEach((a,i)=>{const b=document.createElement("button"),d=done.has(i);b.className="tile";b.innerHTML=d?`<img src="img/${a.img}" alt=""><i>${i+1}</i><small>${a.name}</small>`:`<span>${i+1}</span>`;b.title=d?a.name:"第 "+(i+1)+" 題";b.onclick=()=>open(i);g.appendChild(b)});
- $("#bGo").textContent=done.size&&done.size<S.length?"▶ 接著猜第 "+(nextUndone()+1)+" 題":"▶ 開始"}
-function nextUndone(){for(let i=0;i<S.length;i++)if(!done.has(i))return i;return 0}
-$("#bGo").onclick=()=>open(nextUndone());
+ ORD.forEach((i,k)=>{const a=S[i];const b=document.createElement("button"),d=done.has(i);b.className="tile";b.innerHTML=d?`<img src="img/${a.img}" alt=""><i>${k+1}</i><small>${a.name}</small>`:`<span>${k+1}</span>`;b.title=d?a.name:"第 "+(i+1)+" 題";b.onclick=()=>open(i);g.appendChild(b)});
+ $("#bGo").textContent=done.size&&done.size<S.length?"▶ 接著猜第 "+(pos(nextUndone())+1)+" 題":"▶ 開始"}
+function nextUndone(){for(const i of ORD)if(!done.has(i))return i;return ORD[0]}
+$("#bGo").onclick=()=>{if(done.size>=S.length)reshuffle();open(nextUndone())};
+function reshuffle(){done.clear();ORD=shuf();localStorage.setItem(K+"ord",JSON.stringify(ORD));cur=ORD[0];save()}
 $("#bRnd").onclick=()=>{const L=S.map((_,i)=>i).filter(i=>!done.has(i));const P=L.length?L:S.map((_,i)=>i);open(P[Math.floor(Math.random()*P.length)])};
-$("#bReset").onclick=()=>{done.clear();cur=0;save();home()};
+$("#bReset").onclick=()=>{reshuffle();home()};
 $("#bHome").onclick=home;$("#bCb").onclick=home;
-$("#bCred").onclick=()=>{show("cred");$("#cl").innerHTML=S.map((a,i)=>`<div>第 ${i+1} 題 ${a.name}｜照片：<a href="${a.cu}" target="_blank" rel="noopener">${a.ca}</a>（${a.cl}）｜影片：<a href="https://www.youtube.com/watch?v=${a.yt}" target="_blank" rel="noopener">${a.vc}</a></div>`).join("")};
+$("#bCred").onclick=()=>{show("cred");$("#cl").innerHTML=S.map((a,i)=>`<div>${a.cty}・${a.name}｜照片：<a href="${a.cu}" target="_blank" rel="noopener">${a.ca}</a>（${a.cl}）｜影片：<a href="https://www.youtube.com/watch?v=${a.yt}" target="_blank" rel="noopener">${a.vc}</a></div>`).join("")};
 /* 探照燈 */
 const cv=$("#dark"),cx=cv.getContext("2d");let R=+(localStorage.getItem(K+"r")||115),lx=-999,ly=-999,seen=0,auto=0,at=0,raf=0;
 function sizeCanvas(){const f=$("#frame"),dpr=devicePixelRatio||1;cv.width=Math.round(1140*SC*dpr);cv.height=Math.round(640*SC*dpr);draw()}
@@ -233,7 +250,7 @@ function mapSVG(c){const hit=MAP.p[c],b=MAP.b[c];
 /* 題目流程 */
 function open(i){cur=i;step=1;save();kill();stopAuto();show("play");lx=ly=-999;seen=0;$("#lamp").style.opacity=1;$("#ph").src="img/"+S[i].img;render();sizeCanvas();prep(S[cur])}
 function render(){const a=S[cur];$("#play").classList.toggle("rev",step===4);$("#play").classList.toggle("s3",step===3);stage.classList.remove("big");
- $("#no").innerHTML=`第 <span>${cur+1}</span> 題 <small style="font-size:28px;color:var(--ink2)">／共 ${S.length} 題　這是哪裡？</small>`;
+ $("#no").innerHTML=`第 <span>${pos(cur)+1}</span> 題 <small style="font-size:28px;color:var(--ink2)">／共 ${S.length} 題　這是哪裡？</small>`;
  $$(".chip").forEach((c,i)=>{c.classList.toggle("on",i+1<step);c.classList.toggle("now",i+1===step)});
  $("#frame").classList.toggle("full",step>=2);if(step>=2)$("#lamp").style.opacity=0;else if(!seen)$("#lamp").style.opacity=1;if(step>=2)stopAuto();
  $("#q1").classList.toggle("off",step===3);$("#q3").classList.toggle("on",step===3);
@@ -246,11 +263,11 @@ function render(){const a=S[cur];$("#play").classList.toggle("rev",step===4);$("
  $("#bNext").textContent=["","打開燈看全景 ▶","告訴我縣市 ▶","公布答案 ▶"][step]||"";
  if(step===4){$("#name").textContent=a.name;fitText($("#name"),100,44);$("#seal").textContent=a.cty;
   $("#fact div").textContent=a.fact;fitText($("#fact div"),34,20);$("#talk div").textContent=a.talk;fitText($("#talk div"),34,20);
-  $("#vsrc").textContent="影片："+a.vc+"｜"+a.vt;$("#bNx").textContent=cur===S.length-1?"回目錄 ▶":"下一題 ▶";$("#msg").style.display="none";stv()}}
+  $("#vsrc").textContent="影片："+a.vc+"｜"+a.vt;$("#bNx").textContent=pos(cur)===S.length-1?"回目錄 ▶":"下一題 ▶";$("#msg").style.display="none";stv()}}
 function go(d){if(!$("#play").classList.contains("on"))return;
  if(d>0){if(step<3){step++;render()}else if(step===3){step=4;done.add(cur);save();render();playClip()}else next()}
  else{if(step===4){try{yp&&yp.pauseVideo()}catch(e){}clearInterval(tm);step=3;render()}else if(step>1){step--;render()}}}
-function next(){if(cur===S.length-1)home();else open(cur+1)}
+function next(){const p=pos(cur);if(p>=S.length-1)home();else open(ORD[p+1])}
 $("#bNext").onclick=()=>go(1);$("#bPrev").onclick=$("#bBack").onclick=()=>go(-1);$("#bNx").onclick=next;
 $("#frame").addEventListener("click",()=>{if(step>=2)zoomImg()});
 /* 影片 */
@@ -279,7 +296,7 @@ function zoomTxt(t){$("#zi").style.display="none";const z=$("#zt");z.style.displ
 function zoomOff(){$("#zoom").classList.remove("on")}
 $("#zoom").onclick=zoomOff;$("#fact").onclick=()=>zoomTxt(S[cur].fact);$("#talk").onclick=()=>zoomTxt(S[cur].talk);$("#cty").onclick=()=>zoomTxt(S[cur].cty);
 addEventListener("keydown",e=>{if($("#zoom").classList.contains("on")){zoomOff();e.preventDefault();return}
- if(!$("#play").classList.contains("on")){if($("#home").classList.contains("on")&&(e.key===" "||e.key==="Enter")){e.preventDefault();open(nextUndone())}return}
+ if(!$("#play").classList.contains("on")){if($("#home").classList.contains("on")&&(e.key===" "||e.key==="Enter")){e.preventDefault();$("#bGo").click()}return}
  if(e.key===" "||e.key==="ArrowRight"||e.key==="Enter"){e.preventDefault();go(1)}
  else if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}
  else if(e.key==="Escape"){if(stage.classList.contains("big"))stage.classList.remove("big");else home()}
